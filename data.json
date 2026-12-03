@@ -15,9 +15,9 @@
       "ticker": "CRCL",
       "type": "stock",
       "shares": 150,
-      "cost": 10315,
-      "price": 46.69,
-      "prev": 50.68
+      "cost": 11230,
+      "price": 46.44,
+      "prev": 50.98
     },
     {
       "id": "rklb",
@@ -26,8 +26,8 @@
       "type": "stock",
       "shares": 47.495,
       "cost": 3000,
-      "price": 60.83,
-      "prev": 57.95
+      "price": 61.16,
+      "prev": 58.03
     },
     {
       "id": "otc",
@@ -45,8 +45,8 @@
       "type": "stock",
       "shares": 0,
       "cost": 0,
-      "price": 139.91,
-      "prev": 138.12,
+      "price": 140.04,
+      "prev": 138.24,
       "realized": 5.885999999999967,
       "closedCost": 1500
     },
@@ -57,8 +57,8 @@
       "type": "stock",
       "shares": 15.621,
       "cost": 4500,
-      "price": 291.47,
-      "prev": 293.73
+      "price": 291.48,
+      "prev": 293.78
     },
     {
       "id": "qqq1795341646748",
@@ -67,10 +67,10 @@
       "type": "stock",
       "shares": 4.683,
       "cost": 2990,
-      "price": 674.66,
-      "prev": 666.44
+      "price": 675,
+      "prev": 666.98
     }
   ],
-  "savedAt": 1796316605591,
+  "savedAt": 1796316656032,
   "version": 1
 }
