@@ -14,10 +14,10 @@
       "name": "Circle",
       "ticker": "CRCL",
       "type": "stock",
-      "shares": 150,
-      "cost": 11230,
-      "price": 50.45,
-      "prev": 48.95
+      "shares": 130,
+      "cost": 10315,
+      "price": 46.16,
+      "prev": 50.77
     },
     {
       "id": "rklb",
@@ -26,8 +26,8 @@
       "type": "stock",
       "shares": 47.495,
       "cost": 3000,
-      "price": 59.47,
-      "prev": 56.19
+      "price": 59.22,
+      "prev": 59.31
     },
     {
       "id": "otc",
@@ -45,8 +45,8 @@
       "type": "stock",
       "shares": 0,
       "cost": 0,
-      "price": 141.08,
-      "prev": 135.55,
+      "price": 139.1,
+      "prev": 138.38,
       "realized": 5.885999999999967,
       "closedCost": 1500
     },
@@ -57,8 +57,8 @@
       "type": "stock",
       "shares": 15.621,
       "cost": 4500,
-      "price": 292.65,
-      "prev": 295.38
+      "price": 290.26,
+      "prev": 295.77
     },
     {
       "id": "qqq1795341646748",
@@ -67,10 +67,10 @@
       "type": "stock",
       "shares": 4.683,
       "cost": 2990,
-      "price": 670.8,
-      "prev": 665.65
+      "price": 668.86,
+      "prev": 669.35
     }
   ],
-  "savedAt": 1796275891912,
+  "savedAt": 1796309765175,
   "version": 1
 }
