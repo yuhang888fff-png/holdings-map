@@ -5,8 +5,8 @@
       "name": "现金 USD",
       "ticker": "USDT",
       "type": "cash",
-      "shares": 18230.886,
-      "cost": 18230.886,
+      "shares": 17855.886,
+      "cost": 17855.886,
       "price": 1
     },
     {
@@ -16,18 +16,18 @@
       "type": "stock",
       "shares": 170,
       "cost": 12110,
-      "price": 48.21,
-      "prev": 46.25
+      "price": 48.45,
+      "prev": 45.96
     },
     {
       "id": "rklb",
       "name": "Rocket Lab",
       "ticker": "RKLB",
       "type": "stock",
-      "shares": 54.167,
-      "cost": 3375,
-      "price": 57.5,
-      "prev": 55.53
+      "shares": 60.521,
+      "cost": 3750,
+      "price": 57.17,
+      "prev": 55.31
     },
     {
       "id": "otc",
@@ -45,8 +45,8 @@
       "type": "stock",
       "shares": 0,
       "cost": 0,
-      "price": 133.62,
-      "prev": 130.24,
+      "price": 133.18,
+      "prev": 129.93,
       "realized": 5.885999999999967,
       "closedCost": 1500
     },
@@ -57,8 +57,8 @@
       "type": "stock",
       "shares": 15.629,
       "cost": 4500,
-      "price": 284.15,
-      "prev": 291.18
+      "price": 283.85,
+      "prev": 291.22
     },
     {
       "id": "qqq1795341646748",
@@ -67,10 +67,10 @@
       "type": "stock",
       "shares": 4.683,
       "cost": 2990,
-      "price": 647.37,
-      "prev": 649.02
+      "price": 646.7,
+      "prev": 648.72
     }
   ],
-  "savedAt": 1796820088435,
+  "savedAt": 1796828512116,
   "version": 1
 }
