@@ -5,8 +5,8 @@
       "name": "现金 USD",
       "ticker": "USDT",
       "type": "cash",
-      "shares": 17855.886,
-      "cost": 17855.886,
+      "shares": 18315.886,
+      "cost": 18315.886,
       "price": 1
     },
     {
@@ -14,10 +14,10 @@
       "name": "Circle",
       "ticker": "CRCL",
       "type": "stock",
-      "shares": 170,
-      "cost": 12110,
-      "price": 45.24,
-      "prev": 45.06
+      "shares": 160,
+      "cost": 11650,
+      "price": 45.93,
+      "prev": 45.31
     },
     {
       "id": "rklb",
@@ -26,8 +26,8 @@
       "type": "stock",
       "shares": 60.521,
       "cost": 3750,
-      "price": 56.4,
-      "prev": 55.67
+      "price": 56.83,
+      "prev": 56.42
     },
     {
       "id": "otc",
@@ -45,8 +45,8 @@
       "type": "stock",
       "shares": 0,
       "cost": 0,
-      "price": 144.59,
-      "prev": 136.42,
+      "price": 145.15,
+      "prev": 144.65,
       "realized": 5.885999999999967,
       "closedCost": 1500
     },
@@ -57,8 +57,8 @@
       "type": "stock",
       "shares": 15.629,
       "cost": 4500,
-      "price": 270.68,
-      "prev": 269.84
+      "price": 271.59,
+      "prev": 271.34
     },
     {
       "id": "qqq1795341646748",
@@ -67,10 +67,10 @@
       "type": "stock",
       "shares": 4.683,
       "cost": 2990,
-      "price": 643.2,
-      "prev": 628.84
+      "price": 645.63,
+      "prev": 643.58
     }
   ],
-  "savedAt": 1797047689873,
+  "savedAt": 1797145477069,
   "version": 1
 }
