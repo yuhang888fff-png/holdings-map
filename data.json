@@ -16,18 +16,18 @@
       "type": "stock",
       "shares": 170,
       "cost": 12090,
-      "price": 41.02,
-      "prev": 42.3
+      "price": 40.31,
+      "prev": 42.38
     },
     {
       "id": "rklb",
       "name": "Rocket Lab",
       "ticker": "RKLB",
       "type": "stock",
-      "shares": 60.521,
+      "shares": 61.2,
       "cost": 3750,
-      "price": 57.33,
-      "prev": 56.99
+      "price": 54.41,
+      "prev": 59.21
     },
     {
       "id": "otc",
@@ -45,8 +45,8 @@
       "type": "stock",
       "shares": 0,
       "cost": 0,
-      "price": 149.9,
-      "prev": 146.23,
+      "price": 150.94,
+      "prev": 147.94,
       "realized": 5.885999999999967,
       "closedCost": 1500
     },
@@ -57,8 +57,8 @@
       "type": "stock",
       "shares": 15.629,
       "cost": 4500,
-      "price": 264.42,
-      "prev": 268.34
+      "price": 261.7,
+      "prev": 268.61
     },
     {
       "id": "qqq1795341646748",
@@ -67,10 +67,10 @@
       "type": "stock",
       "shares": 4.683,
       "cost": 2970,
-      "price": 633.61,
-      "prev": 635.89
+      "price": 635.65,
+      "prev": 637.38
     }
   ],
-  "savedAt": 1797397093253,
+  "savedAt": 1797431945358,
   "version": 1
 }
