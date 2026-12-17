@@ -5,8 +5,8 @@
       "name": "现金 USD",
       "ticker": "USDT",
       "type": "cash",
-      "shares": 17895.886,
-      "cost": 17895.886,
+      "shares": 20865.886,
+      "cost": 20865.886,
       "price": 1
     },
     {
@@ -16,8 +16,8 @@
       "type": "stock",
       "shares": 170,
       "cost": 12090,
-      "price": 41.97,
-      "prev": 40.37
+      "price": 43.49,
+      "prev": 40.24
     },
     {
       "id": "rklb",
@@ -26,8 +26,8 @@
       "type": "stock",
       "shares": 61.691,
       "cost": 3750,
-      "price": 54.91,
-      "prev": 56.15
+      "price": 56.72,
+      "prev": 52.72
     },
     {
       "id": "otc",
@@ -45,8 +45,8 @@
       "type": "stock",
       "shares": 0,
       "cost": 0,
-      "price": 148.25,
-      "prev": 148.32,
+      "price": 150.6,
+      "prev": 149.33,
       "realized": 5.885999999999967,
       "closedCost": 1500
     },
@@ -57,20 +57,20 @@
       "type": "stock",
       "shares": 15.629,
       "cost": 4500,
-      "price": 268.45,
-      "prev": 261.01
+      "price": 275.71,
+      "prev": 261.33
     },
     {
       "id": "qqq1795341646748",
       "name": "纳指ETF",
       "ticker": "QQQ",
       "type": "stock",
-      "shares": 4.683,
-      "cost": 2970,
-      "price": 644.33,
-      "prev": 625.12
+      "shares": 0,
+      "cost": 0,
+      "price": 657.64,
+      "prev": 631.5
     }
   ],
-  "savedAt": 1797473161918,
+  "savedAt": 1797519325507,
   "version": 1
 }
