@@ -5,8 +5,8 @@
       "name": "现金 USD",
       "ticker": "USDT",
       "type": "cash",
-      "shares": 20865.886,
-      "cost": 20865.886,
+      "shares": 24665.886,
+      "cost": 24665.886,
       "price": 1
     },
     {
@@ -34,9 +34,12 @@
       "name": "场外基金",
       "ticker": "OTC",
       "type": "fund",
-      "shares": 1,
-      "cost": 3800,
-      "price": 3800
+      "shares": 0,
+      "cost": 0,
+      "price": 0,
+      "realized": 0,
+      "closedCost": 3800,
+      "prev": 0
     },
     {
       "id": "spcx",
@@ -71,6 +74,6 @@
       "prev": 631.5
     }
   ],
-  "savedAt": 1797519325507,
+  "savedAt": 1797598240906,
   "version": 1
 }
