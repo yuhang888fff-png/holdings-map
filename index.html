@@ -111,6 +111,17 @@
   .treemap-box { display:flex; flex-wrap:wrap; gap:4px; min-height:120px; }
   .tm-item { display:flex; align-items:center; justify-content:center; border-radius:8px; color:#1e2329; font-size:12px; font-weight:600; text-align:center; padding:6px; overflow:hidden; line-height:1.2; }
   .cost-note { color:var(--muted); font-size:11.5px; margin:0; grid-column:1 / -1; padding:0 2px 4px; }
+  .desk { display:flex; flex-direction:column; gap:10px; margin:0 0 14px; }
+  .desk-card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px 16px; }
+  .desk-card h3 { margin:0 0 8px; font-size:14px; font-weight:600; }
+  .desk-card .hint { color:var(--muted); font-size:11.5px; line-height:1.4; margin-top:8px; }
+  .rel-pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; text-align:center; }
+  .rel-pair span { font-size:11px; color:var(--muted); }
+  .rel-pair b { display:block; margin-top:2px; font-size:20px; font-variant-numeric:tabular-nums; letter-spacing:-.3px; }
+  .desk-row { display:flex; justify-content:space-between; gap:10px; align-items:baseline; padding:7px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .desk-row:last-child { border-bottom:0; }
+  .desk-row b { font-variant-numeric:tabular-nums; text-align:right; font-weight:650; }
+  @media (max-width:720px) { .rel-pair b { font-size:16px; } }
   .pnl-zone { margin:0 0 14px; }
   .pnl-zone .pnl-banner { margin:0 0 10px; }
   .idx-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0; }
@@ -163,6 +174,7 @@
       <div class="kpi" id="idx-spx"><span>标普500</span><div class="metric-pair"><div><span>距高点</span><b>—</b></div><div><span>今年来</span><b>—</b></div></div></div>
     </section>
   </div>
+  <section class="desk" id="desk"></section>
   <section class="kpis" id="kpis"></section>
   <section id="lots"></section>
   <div class="actions">
@@ -204,6 +216,7 @@ let dirty = false;
 let fromSeed = false;
 let syncing = false;
 let dataGen = 0;
+let trades = [];
 let lots = load();
 lots.forEach(l => { if (l.name === "现金 U") l.name = "现金 USD"; });
 let showEmpty = false;
@@ -219,6 +232,7 @@ function load() {
     const data = raw ? JSON.parse(raw) : null;
     if (data && Array.isArray(data.lots)) {
       baseSavedAt = Number(data.savedAt) || 0;
+      trades = Array.isArray(data.trades) ? data.trades : [];
       fromSeed = false;
       dirty = false;
       dataGen++;
@@ -269,6 +283,54 @@ function todayBase() {
 }
 function pct(n) { return (n>=0?"+":"") + n.toFixed(2) + "%"; }
 function share(part, whole) { return whole ? (part / whole * 100).toFixed(1) + "%" : "0%"; }
+
+const indexLive = { qqq: null, spy: null };
+function ytdOf(d) {
+  if (!d || !(Number(d.ytdBase) > 0) || !(Number(d.last) > 0)) return null;
+  return (Number(d.last) - Number(d.ytdBase)) / Number(d.ytdBase) * 100;
+}
+function tone(n) { return n > 0.005 ? "up" : n < -0.005 ? "down" : ""; }
+function paintDesk() {
+  const el = document.getElementById("desk");
+  if (!el) return;
+  const t = totals();
+  const capital = t.cost - t.realized;
+  const bookPnl = t.value - capital;
+  const bookPct = capital ? bookPnl / capital * 100 : null;
+  function excess(base) { return bookPct == null || base == null ? null : bookPct - base; }
+  function cell(label, n) {
+    if (n == null) return `<div><span>${label}</span><b>—</b></div>`;
+    return `<div><span>${label}</span><b class="${tone(n)}">${pct(n)}</b></div>`;
+  }
+  let snaps = [];
+  try { snaps = JSON.parse(localStorage.getItem(SNAP) || "[]"); } catch {}
+  let high = t.value, highDay = "";
+  snaps.forEach(s => { const v = Number(s.value); if (v > high) { high = v; highDay = s.day || ""; } });
+  const drop = high > 0 ? (t.value - high) / high * 100 : 0;
+  const highTxt = highDay ? highDay.slice(5) : "今天";
+  const parts = [];
+  lots.forEach(l => {
+    if (l.type === "cash") return;
+    const unreal = isEmpty(l) ? 0 : mv(l) - Number(l.cost || 0);
+    const pnl = unreal + (Number(l.realized) || 0);
+    if (Math.abs(pnl) < 0.005) return;
+    parts.push({ name: l.name, pnl });
+  });
+  parts.sort((a, b) => a.pnl - b.pnl);
+  const src = parts.length ? parts.map(p => {
+    const shareP = Math.abs(bookPnl) > 0.5 ? p.pnl / bookPnl * 100 : null;
+    const shareTxt = shareP == null ? "" : " · 占 " + shareP.toFixed(0) + "%";
+    return `<div class="desk-row"><span>${esc(p.name)}</span><b class="${tone(p.pnl)}">${p.pnl>=0?"+":""}${money(p.pnl)} USD${shareTxt}</b></div>`;
+  }).join("") : `<div class="desk-row"><span>还没有盈亏</span></div>`;
+  const tradeRows = (trades || []).slice(0, 12).map(tr => {
+    const when = new Date(tr.t).toLocaleString("zh-CN", { month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit" });
+    const px = Number(tr.price) > 0 ? " @ " + money(tr.price) : "";
+    return `<div class="desk-row"><span>${when} ${esc(tr.side || "卖出")} ${esc(tr.name)}<br><span class="hint">${money(tr.shares)} 股${px}</span></span><b class="${tone(tr.realized)}">${Number(tr.realized)>=0?"+":""}${money(tr.realized)}</b></div>`;
+  }).join("");
+  const tradesHtml = tradeRows || `<div class="hint">从现在起，清仓会记下日期、股数、价格和实现盈亏。以前清掉的补不回来。</div>`;
+  el.innerHTML = `<section class="desk-card"><h3>相对基准</h3><div class="rel-pair">${cell("相对 QQQ", excess(indexLive.qqq))}${cell("相对标普", excess(indexLive.spy))}</div><div class="hint">总仓位今年来 ${bookPct==null?"—":pct(bookPct)} − 基准今年来。净值距高点 <b class="${tone(drop)}">${drop.toFixed(2)}%</b> · 高点 ${money(high)} USD（${highTxt}）</div></section><section class="desk-card"><h3>盈亏来源</h3>${src}<div class="hint">含未实现和已实现。占比是占当前总盈亏。</div></section><section class="desk-card"><h3>成交</h3>${tradesHtml}</section>`;
+}
+
 function render() {
   const t = totals();
   const capital = t.cost - t.realized;
@@ -303,6 +365,7 @@ function render() {
   totalEl.innerHTML = `<span>总仓位 · 今年来</span><b>${capital ? pct(totalPct) : "—"}</b><small class="amt">${(up?"+":"")+money(bookPnl)} USD</small><small>总成本 ${money(capital)} USD · 按买入成本</small>${realizedLine}`;
 
   document.getElementById("kpis").innerHTML = cards.map(([k,v,s,tone])=>`<div class="kpi ${tone}"><span>${k}</span><b>${v}</b><small>${s}</small></div>`).join("") + `<div class="cost-note">总成本 = 现金本金 + 股票/基金本金。浮动盈亏 = 现价市值 − 总成本。</div>`;
+  paintDesk();
 
   const totalV = t.value || 1;
   // Treemap
@@ -355,7 +418,7 @@ function render() {
     const closeBtn = l.type === "cash" ? "" : `<button class="close" data-close="${i}">清仓</button>`;
     const del = l.type === "cash" ? "" : `<button class="del" data-del="${i}">删除</button>`;
     return `<div class="card">
-      <div class="row"><div><div class="name click" data-focus="${esc(l.ticker||"")}">${esc(l.name)}</div><div class="ticker">${esc(l.ticker)}</div></div>
+      <div class="row"><div><div class="name click" data-focus="${esc(l.ticker||"")}">${esc(l.name)}</div><div class="ticker">${esc(l.ticker)} · 市值 ${t.value ? (v / t.value * 100).toFixed(1) + "%" : "—"} · 成本 ${capital ? (Number(l.cost||0) / capital * 100).toFixed(1) + "%" : "—"}</div></div>
       <div class="mv ${cls}">${money(v)} USD<div style="font-size:12px">${p>=0?"+":""}${money(p)}${costPct}</div>${dayTxt}${closeBtn}${del}</div></div>
       <div class="grid">
         <label>股数<input data-i="${i}" data-k="shares" value="${l.shares}" inputmode="decimal"></label>
@@ -441,6 +504,7 @@ function closeLot(i) {
   l.cost = 0;
   l.price = 0;
   l.prev = 0;
+  trades.unshift({ t: Date.now(), name: l.name, ticker: l.ticker, side: "卖出", shares, price: shares > 0 ? proceeds / shares : 0, proceeds, cost, realized });
   dirty = true;
   showEmpty = true;
   render();
@@ -546,7 +610,8 @@ document.getElementById("pullCloud").onclick = async () => {
     }
     const prev = localStorage.getItem(KEY);
     if (prev) localStorage.setItem(KEY + "-prev", prev);
-    localStorage.setItem(KEY, JSON.stringify({ lots: data.lots, savedAt: cloudTime || Date.now() }));
+    if (Array.isArray(data.trades)) trades = data.trades;
+    localStorage.setItem(KEY, JSON.stringify({ lots: data.lots, trades, savedAt: cloudTime || Date.now() }));
     lots = data.lots;
     baseSavedAt = cloudTime || 0;
     dirty = false;
@@ -571,10 +636,10 @@ document.getElementById("syncNow").onclick = async () => {
   }
   syncing = true;
   status.textContent = "正在同步…";
-  const payload = { lots, savedAt: Date.now(), version: 1 };
+  const payload = { lots, trades, savedAt: Date.now(), version: 2 };
   try {
     await pushToCloud(token, payload, false);
-    localStorage.setItem(KEY, JSON.stringify({ lots, savedAt: payload.savedAt }));
+    localStorage.setItem(KEY, JSON.stringify({ lots, trades, savedAt: payload.savedAt }));
     baseSavedAt = payload.savedAt;
     dirty = false;
     fromSeed = false;
@@ -586,7 +651,7 @@ document.getElementById("syncNow").onclick = async () => {
       else {
         try {
           await pushToCloud(token, payload, true);
-          localStorage.setItem(KEY, JSON.stringify({ lots, savedAt: payload.savedAt }));
+          localStorage.setItem(KEY, JSON.stringify({ lots, trades, savedAt: payload.savedAt }));
           baseSavedAt = payload.savedAt;
           dirty = false;
           fromSeed = false;
@@ -615,7 +680,8 @@ document.getElementById("syncNow").onclick = async () => {
     if (data && data.savedAt && data.savedAt > localTime && Array.isArray(data.lots)) {
       const prev = localStorage.getItem(KEY);
       if (prev) localStorage.setItem(KEY + "-prev", prev);
-      localStorage.setItem(KEY, JSON.stringify({ lots: data.lots, savedAt: data.savedAt }));
+      if (Array.isArray(data.trades)) trades = data.trades;
+      localStorage.setItem(KEY, JSON.stringify({ lots: data.lots, trades, savedAt: data.savedAt }));
       lots = data.lots;
       baseSavedAt = data.savedAt;
       dirty = false;
@@ -633,7 +699,7 @@ document.getElementById("save").onclick = () => {
   const prev = localStorage.getItem(KEY);
   if (prev) localStorage.setItem(KEY + "-prev", prev);
   const savedAt = Date.now();
-  localStorage.setItem(KEY, JSON.stringify({ lots, savedAt }));
+  localStorage.setItem(KEY, JSON.stringify({ lots, trades, savedAt }));
   dirty = false;
   document.getElementById("status").textContent = "已保存仓位 " + new Date(savedAt).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
 };
@@ -647,7 +713,7 @@ document.getElementById("undo").onclick = () => {
   document.getElementById("status").textContent = "已回到上一版";
 };
 document.getElementById("export").onclick = () => {
-  const blob = new Blob([JSON.stringify({lots}, null, 2)], {type:"application/json"});
+  const blob = new Blob([JSON.stringify({lots, trades}, null, 2)], {type:"application/json"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "holdings.json";
@@ -663,6 +729,7 @@ document.getElementById("importFile").onchange = (e) => {
       const data = JSON.parse(r.result);
       if (data && Array.isArray(data.lots)) {
         lots = data.lots;
+        if (Array.isArray(data.trades)) trades = data.trades;
         dirty = true;
         fromSeed = false;
         dataGen++;
@@ -992,6 +1059,12 @@ function paintIndex(row, data, extra) {
   const dropCls = data.drop < -0.05 ? "down" : (data.drop > 0.05 ? "up" : "");
   el.className = "kpi";
   el.innerHTML = `<span>${row.name}</span><div class="metric-pair"><div><span>距高点</span><b class="${dropCls}">${data.drop.toFixed(2)}%</b></div><div><span>今年来</span><b class="${ytdCls}">${ytdTxt}</b></div></div><small>现价 ${money(data.last)} · 高点 ${money(data.high)}（${when}）· ${row.via}${data.venue==="binance"?" · 币安":""}</small>` + (row.extra ? indexBlock(extra, row.extra) : "");
+  rememberIndex(row, data, extra);
+}
+function rememberIndex(row, data, extra) {
+  if (row.extra === "QQQ") { const y = ytdOf(extra); if (y != null) indexLive.qqq = y; }
+  if (row.id === "idx-spx") { const y = ytdOf(data); if (y != null) indexLive.spy = y; }
+  paintDesk();
 }
 async function loadIndexes() {
   await Promise.all(INDEX_CARDS.map(async (row) => {
