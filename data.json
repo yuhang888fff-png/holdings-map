@@ -16,8 +16,8 @@
       "type": "stock",
       "shares": 170,
       "cost": 12090,
-      "price": 43.49,
-      "prev": 40.24
+      "price": 46.13,
+      "prev": 46.38
     },
     {
       "id": "rklb",
@@ -26,8 +26,8 @@
       "type": "stock",
       "shares": 61.691,
       "cost": 3750,
-      "price": 56.72,
-      "prev": 52.72
+      "price": 61.76,
+      "prev": 59.75
     },
     {
       "id": "otc",
@@ -48,8 +48,8 @@
       "type": "stock",
       "shares": 0,
       "cost": 0,
-      "price": 150.6,
-      "prev": 149.33,
+      "price": 155.33,
+      "prev": 155.42,
       "realized": 5.885999999999967,
       "closedCost": 1500
     },
@@ -60,8 +60,8 @@
       "type": "stock",
       "shares": 15.629,
       "cost": 4500,
-      "price": 275.71,
-      "prev": 261.33
+      "price": 293.65,
+      "prev": 285.32
     },
     {
       "id": "qqq1795341646748",
@@ -70,10 +70,11 @@
       "type": "stock",
       "shares": 0,
       "cost": 0,
-      "price": 657.64,
-      "prev": 631.5
+      "price": 679.83,
+      "prev": 678.87
     }
   ],
-  "savedAt": 1797598240906,
-  "version": 1
+  "trades": [],
+  "savedAt": 1797831384960,
+  "version": 2
 }
