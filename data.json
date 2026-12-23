@@ -24,8 +24,8 @@
       "name": "Rocket Lab",
       "ticker": "RKLB",
       "type": "stock",
-      "shares": 49.397,
-      "cost": 3000,
+      "shares": 62.681,
+      "cost": 3750,
       "price": 60.37,
       "prev": 61.22
     },
@@ -75,6 +75,6 @@
     }
   ],
   "trades": [],
-  "savedAt": 1797912313816,
+  "savedAt": 1798002839547,
   "version": 2
 }
