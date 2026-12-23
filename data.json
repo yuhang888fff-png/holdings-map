@@ -5,8 +5,8 @@
       "name": "现金 USD",
       "ticker": "USDT",
       "type": "cash",
-      "shares": 24665.886,
-      "cost": 24665.886,
+      "shares": 25415.886,
+      "cost": 25415.886,
       "price": 1
     },
     {
@@ -58,8 +58,8 @@
       "name": "谷歌",
       "ticker": "GOOG",
       "type": "stock",
-      "shares": 15.629,
-      "cost": 4500,
+      "shares": 13.022,
+      "cost": 3750,
       "price": 291.33,
       "prev": 292.3
     },
@@ -75,6 +75,6 @@
     }
   ],
   "trades": [],
-  "savedAt": 1798002885771,
+  "savedAt": 1798039303418,
   "version": 2
 }
