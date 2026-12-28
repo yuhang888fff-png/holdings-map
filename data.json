@@ -5,8 +5,8 @@
       "name": "现金 USD",
       "ticker": "USDT",
       "type": "cash",
-      "shares": 25415.886,
-      "cost": 25415.886,
+      "shares": 26165.886,
+      "cost": 26165.886,
       "price": 1
     },
     {
@@ -16,8 +16,8 @@
       "type": "stock",
       "shares": 170,
       "cost": 12090,
-      "price": 46.52,
-      "prev": 47.76
+      "price": 45.94,
+      "prev": 48.38
     },
     {
       "id": "rklb",
@@ -26,8 +26,8 @@
       "type": "stock",
       "shares": 62.681,
       "cost": 3750,
-      "price": 55.17,
-      "prev": 55.89
+      "price": 54.7,
+      "prev": 56
     },
     {
       "id": "otc",
@@ -48,8 +48,8 @@
       "type": "stock",
       "shares": 0,
       "cost": 0,
-      "price": 153.86,
-      "prev": 154.85,
+      "price": 154.19,
+      "prev": 155.37,
       "realized": 5.885999999999967,
       "closedCost": 1500
     },
@@ -60,8 +60,8 @@
       "type": "stock",
       "shares": 10.4137,
       "cost": 3000,
-      "price": 290.28,
-      "prev": 290.31
+      "price": 287.32,
+      "prev": 291.25
     },
     {
       "id": "qqq1795341646748",
@@ -70,11 +70,11 @@
       "type": "stock",
       "shares": 0,
       "cost": 0,
-      "price": 676.11,
-      "prev": 678.89
+      "price": 673.98,
+      "prev": 679.92
     }
   ],
   "trades": [],
-  "savedAt": 1798459209427,
+  "savedAt": 1798459251305,
   "version": 2
 }
