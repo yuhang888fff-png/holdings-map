@@ -58,8 +58,8 @@
       "name": "谷歌",
       "ticker": "GOOG",
       "type": "stock",
-      "shares": 13.022,
-      "cost": 3750,
+      "shares": 10.4137,
+      "cost": 3000,
       "price": 290.28,
       "prev": 290.31
     },
@@ -75,6 +75,6 @@
     }
   ],
   "trades": [],
-  "savedAt": 1798433201914,
+  "savedAt": 1798459209427,
   "version": 2
 }
